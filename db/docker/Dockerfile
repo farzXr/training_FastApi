@@ -1,0 +1,3 @@
+FROM postgres:15
+
+COPY ./init-db/ /docker-entrypoint-initdb.d/

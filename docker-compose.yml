@@ -1,0 +1,72 @@
+services:
+  api:
+    build: ./api/docker
+    container_name: api
+    restart: unless-stopped
+    working_dir: /api/app
+    volumes:
+      - ./api/app:/api/app
+    ports:
+      - "80:80"
+
+  db:
+    build: ./db/docker
+    container_name: db-air
+    restart: unless-stopped
+    env_file:
+      - ./db/docker/.env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  prometheus:
+    build: ./prometheus/docker
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+
+  loki:
+    build: ./loki/docker
+    container_name: loki
+    restart: unless-stopped
+    volumes:
+      - loki_data:/loki
+    ports:
+      - "3100:3100"
+
+  promtail:
+    build: ./promtail/docker
+    container_name: promtail
+    restart: unless-stopped
+    volumes:
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/socker.sock
+    ports:
+      - "9080:9080"
+
+  grafana:
+    build: ./grafana/docker
+    container_name: grafana
+    restart: unless-stopped
+    env_file:
+      - ./grafana/docker/.env
+    volumes:
+      - grafa_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+
+
+volumes:
+  db_data:
+  prometheus_data:
+  loki_data:
+  grafa_data:
+

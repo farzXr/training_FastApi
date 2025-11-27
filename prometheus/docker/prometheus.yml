@@ -1,0 +1,12 @@
+# prometheus.yml - что считать
+global:
+  scrape_interval: 15s  # 📏 Каждые 15 секунд
+
+scrape_configs:
+  - job_name: 'my-app'
+    static_configs:
+      - targets: ['my-app:8000']  # 🎯 Наше приложение
+
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']  # 📊 Метрики сервера
