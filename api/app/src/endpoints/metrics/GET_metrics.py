@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Request, Response
-ffrom prometheus_client import Counter, Histogram, REGISTRY, generate_latest
+from prometheus_client import Counter, Histogram, REGISTRY, generate_latest
 import time
 from typing import Callable
 
@@ -11,3 +11,4 @@ async def get_metrics():
 
 REQUEST_COUNT = Counter('http_requests_total', 'Total HTTP requests', ['method', 'endpoint', 'status'])
 REQUEST_DURATION = Histogram('http_request_duration_seconds', 'HTTP request duration', ['endpoint'])
+

@@ -8,6 +8,8 @@ services:
       - ./api/app:/api/app
     ports:
       - "80:80"
+    networks:
+      - monitoring-network
 
   db:
     build: ./db/docker
@@ -19,6 +21,8 @@ services:
       - db_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
+    networks:
+      - monitoring-network
 
   prometheus:
     build: ./prometheus/docker
@@ -32,6 +36,8 @@ services:
       driver: "json-file"
       options:
         max-size: "10m"
+    networks:
+      - monitoring-network
 
   loki:
     build: ./loki/docker
@@ -41,6 +47,8 @@ services:
       - loki_data:/loki
     ports:
       - "3100:3100"
+    networks:
+      - monitoring-network
 
   promtail:
     build: ./promtail/docker
@@ -49,8 +57,11 @@ services:
     volumes:
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
       - /var/run/docker.sock:/var/run/socker.sock
+      - ./api/app:/var/log/app:ro
     ports:
       - "9080:9080"
+    networks:
+      - monitoring-network
 
   grafana:
     build: ./grafana/docker
@@ -62,6 +73,8 @@ services:
       - grafa_data:/var/lib/grafana
     ports:
       - "3000:3000"
+    networks:
+      - monitoring-network
 
 
 volumes:
@@ -69,4 +82,9 @@ volumes:
   prometheus_data:
   loki_data:
   grafa_data:
+
+networks:
+  monitoring-network:
+    driver: bridge
+
 

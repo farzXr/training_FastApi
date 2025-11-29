@@ -18,10 +18,10 @@ scrape_configs:
       job: my-app
       __path__: /var/log/app/*.log  # 📁 Где искать логи
 
-- job_name: system-logs
-  static_configs:
-  - targets:
-      - localhost
-    labels:
-      job: system
-      __path__: /var/log/syslog  # 📁 Системные логи
+#- job_name: system-logs
+#  static_configs:
+#  - targets:
+#      - localhost
+#    labels:
+#      job: system
+#      __path__: /var/log/syslog  # 📁 Системные логи

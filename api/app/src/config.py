@@ -26,17 +26,42 @@ class Settings(BaseSettings):
 settings = Settings()
 
 
-
 def config_logger(file: str) -> logging.Logger:
-    logging.basicConfig(
-        level=logging.INFO,
-        #format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        handlers=[
-            logging.StreamHandler(sys.stdout),  # Вывод в консоль
-            logging.FileHandler(file)  # Запись в файл
-        ]
+    # Создаем кастомный форматтер для extra-полей
+    class CustomFormatter(logging.Formatter):
+        def format(self, record):
+            # Базовое сообщение
+            result = super().format(record)
+
+            # Добавляем extra-поля если они есть
+            if hasattr(record, 'method'):
+                extra_data = " - ".join([f"{key}={getattr(record, key)}"
+                                         for key in ['method', 'endpoint', 'status', 'duration', 'user_agent']
+                                         if hasattr(record, key)])
+                if extra_data:
+                    result += f" | {extra_data}"
+
+            return result
+
+    # Форматтер с датой и временем
+    formatter = CustomFormatter(
+        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
     )
 
-    return logging.getLogger()
+    # Обработчики
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setFormatter(formatter)
+
+    file_handler = logging.FileHandler(file)
+    file_handler.setFormatter(formatter)
+
+    # Настройка логгера
+    logger = logging.getLogger()
+    logger.setLevel(logging.INFO)
+    logger.handlers = []  # Очищаем старые обработчики
+    logger.addHandler(console_handler)
+    logger.addHandler(file_handler)
+
+    return logger
 
 

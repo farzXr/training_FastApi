@@ -5,8 +5,8 @@ global:
 scrape_configs:
   - job_name: 'my-app'
     static_configs:
-      - targets: ['my-app:8000']  # 🎯 Наше приложение
+      - targets: ['api:80']  # 🎯 Наше приложение
 
-  - job_name: 'node-exporter'
-    static_configs:
-      - targets: ['node-exporter:9100']  # 📊 Метрики сервера
+  #- job_name: 'node-exporter'
+  #  static_configs:
+  #    - targets: ['node-exporter:9100']  # 📊 Метрики сервера
